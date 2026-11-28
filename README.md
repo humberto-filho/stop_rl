@@ -15,9 +15,13 @@ variantes. Além da avaliação de cada política sob sua própria regra, o rela
 faz **avaliação cruzada**: a política treinada com uma regra joga sob a outra,
 mantendo as mesmas decisões de STOP.
 
-![Regra 1/0/0: A vence sozinho com 15 pontos](artifacts/ui_preview_win_only.png)
+<p align="center">
+  <a href="website/preview-top.png">
+    <img src="website/preview-top.png" alt="Website do projeto em estilo japonês minimal, com papel米白, selo vermelho e título serifado" width="860">
+  </a>
+</p>
 
-![Regra 1/0/−1: política conservadora empata em zero](artifacts/ui_preview_win_loss.png)
+<p align="center">Website atual do projeto — ensaio editorial em japonês minimal.</p>
 
 ## Resumo dos resultados observados
 
@@ -222,17 +226,25 @@ O site inclui:
   com intervalos de confiança de 95%;
 * screenshots da interface Pygame e a metodologia/limitações.
 
+### Imagens do website
+
+| STOP × esperar | Palavras, letras e acaso | Robustez entre sementes |
+|---|---|---|
+| [![Gráfico de composição das rodadas ao longo do tempo](website/preview-charts.png)](website/preview-charts.png) | [![Distribuição exata das letras e fórmulas](website/preview-math.png)](website/preview-math.png) | [![Estudo de 10 sementes com intervalo de confiança](website/preview-seeds.png)](website/preview-seeds.png) |
+| Áreas de ESPERAR, STOP de A e encerramento sem STOP ao longo de 8,3 s. | Distribuição exata das letras, exemplo de pontuação e fórmulas. | 10 sementes × 100 partidas × 3 políticas; IC95%. |
+
 O estudo adicional de sementes, incluído no site, encontrou para a vitória
 única: **28,78% ± 0,57%** para A aprendido em 1/0/0, **9,78% ± 0,52%** para A
 aleatório e **0%** para A aprendido em 1/0/−1 (média de 1.000 partidas por
 política; IC95% entre sementes). O build-site executa essas 30 avaliações e
 por isso leva cerca de 24 s.
 
-Prévias: [website/preview-top.png](website/preview-top.png),
-[website/preview-charts.png](website/preview-charts.png),
-[website/preview-math.png](website/preview-math.png) e
-[website/preview-seeds.png](website/preview-seeds.png). Os dados comportamentais
-são agregados executando as políticas aprendidas com as mesmas sementes de
+Arquivos completos:
+[preview-top.png](website/preview-top.png),
+[preview-charts.png](website/preview-charts.png),
+[preview-math.png](website/preview-math.png) e
+[preview-seeds.png](website/preview-seeds.png). Os dados comportamentais são
+agregados executando as políticas aprendidas com as mesmas sementes de
 avaliação; o site não retreina nada. Os gráficos e as tabelas são gerados a
 partir de `website/data.js`; os cartões e textos interpretativos descrevem esta
 execução concluída, portanto devem ser revisados se os artefatos forem
@@ -491,6 +503,13 @@ métricas. Os resultados acima são os observados para essas sementes, esse
 estado e esse orçamento de 1200 episódios.
 
 ## Interface Pygame
+
+<p align="center">
+  <img src="artifacts/ui_preview_win_only.png" alt="Interface Pygame com A vencendo sozinho na regra 1/0/0" width="47%">
+  <img src="artifacts/ui_preview_win_loss.png" alt="Interface Pygame com todos empatados em zero na regra 1/0/−1" width="47%">
+</p>
+
+<p align="center">1/0/0: A vence sozinho · 1/0/−1: empate conservador em zero.</p>
 
 A janela mostra:
 
