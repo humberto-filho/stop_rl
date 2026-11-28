@@ -1,0 +1,100 @@
+{
+  "metadata": {
+    "evaluated_at_utc": "2026-11-21T19:44:40+00:00",
+    "eval_seed": 987654321,
+    "matches": 300,
+    "rounds_per_policy": 6000,
+    "scoring_mode": "win_only",
+    "scoring_label": "vitória +1 · empate 0 · derrota 0",
+    "note": "As duas políticas usam as mesmas sementes de partida de avaliação, que são distintas das usadas no treino. A linha de base sorteia T_STOP exatamente como B-E; a política aprendida decide nos ticks com epsilon=0. Vitória exige pontuação de palavras estritamente maior; empate na liderança não produz vencedor.",
+    "dataset_digest": "cc99a9ba31279e6ad03f63eca47195efa423f7b804b612edaeb8dc29eade8674",
+    "q_table_path": "artifacts/win_only/q_table.json",
+    "q_training": {},
+    "simulation": {
+      "base_time": 2.0,
+      "max_round_time": 15.0,
+      "decision_interval": 0.1,
+      "rounds_per_match": 20,
+      "scoring_mode": "win_only",
+      "loss_points": 0
+    }
+  },
+  "random_policy": {
+    "label": "A aleatório (igual a B-E)",
+    "scoring_mode": "win_only",
+    "matches": 300,
+    "rounds": 6000,
+    "a_unique_win_rate": 0.1,
+    "a_tie_rate": 0.28683333333333333,
+    "a_loss_rate": 0.6131666666666666,
+    "a_mean_round_points": 0.1,
+    "a_mean_word_score": 11.54,
+    "a_stop_frequency": 0.19366666666666665,
+    "mean_round_duration": 4.154717600134652,
+    "a_match_win_rate": 0.15,
+    "a_match_tie_rate": 0.13333333333333333,
+    "a_mean_match_points": 2.0,
+    "mean_scores": {
+      "A": 11.54,
+      "B": 11.4675,
+      "C": 11.499166666666667,
+      "D": 11.5775,
+      "E": 11.634166666666667
+    },
+    "stop_rate_by_agent": {
+      "A": 0.19366666666666665,
+      "B": 0.207,
+      "C": 0.20516666666666666,
+      "D": 0.19616666666666666,
+      "E": 0.198
+    },
+    "mean_words_by_agent": {
+      "A": 1.6236666666666666,
+      "B": 1.6135,
+      "C": 1.6138333333333332,
+      "D": 1.6201666666666668,
+      "E": 1.6351666666666667
+    },
+    "all_zero_round_rate": 0.0023333333333333335,
+    "a_stop_at_first_decision_rate": 0.0
+  },
+  "learned_policy": {
+    "label": "A aprendido (greedy, ε=0)",
+    "scoring_mode": "win_only",
+    "matches": 300,
+    "rounds": 6000,
+    "a_unique_win_rate": 0.2728333333333333,
+    "a_tie_rate": 0.2165,
+    "a_loss_rate": 0.5106666666666667,
+    "a_mean_round_points": 0.2728333333333333,
+    "a_mean_word_score": 11.190833333333334,
+    "a_stop_frequency": 0.3948333333333333,
+    "mean_round_duration": 3.599412105876642,
+    "a_match_win_rate": 0.7666666666666667,
+    "a_match_tie_rate": 0.13333333333333333,
+    "a_mean_match_points": 5.456666666666667,
+    "mean_scores": {
+      "A": 11.190833333333334,
+      "B": 9.486666666666666,
+      "C": 9.56,
+      "D": 9.536666666666667,
+      "E": 9.68
+    },
+    "stop_rate_by_agent": {
+      "A": 0.3948333333333333,
+      "B": 0.15333333333333332,
+      "C": 0.1525,
+      "D": 0.148,
+      "E": 0.15133333333333332
+    },
+    "mean_words_by_agent": {
+      "A": 1.4726666666666666,
+      "B": 1.3071666666666666,
+      "C": 1.3185,
+      "D": 1.317,
+      "E": 1.3243333333333334
+    },
+    "all_zero_round_rate": 0.0025,
+    "a_stop_at_first_decision_rate": 0.0
+  }
+}

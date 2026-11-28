@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Um relatório de Q-learning sobre STOP, espera e o preço de perder.">
+  <title>停止 · O espaço entre parar e esperar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fafaf7'/%3E%3Cpath d='M9 3h14l6 6v14l-6 6H9l-6-6V9z' fill='none' stroke='%231a1a18' stroke-width='1.2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="停止 · início">
+        <span class="brand-kanji">停止</span>
+        <span class="brand-meta">STOP LAB<small>実験記録</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Seções">
+        <a href="#regras">Regras</a>
+        <a href="#palavras">Palavras</a>
+        <a href="#acaso">Acaso</a>
+        <a href="#comportamento">STOP × esperar</a>
+        <a href="#treino">Treino</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#interface">Interface</a>
+        <a href="#metodo">Método</a>
+      </nav>
+      <a class="header-link" href="../artifacts/comparison.md">比較資料 ↗</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="wrap hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-jp">実験</span> Relatório de resultados · Q-learning</p>
+        <h1>Parar, esperar<br>e o preço de perder.</h1>
+        <p class="lede">
+          Um mesmo agente, duas regras de pontuação. Quando a vitória exige ser
+          único, o que o aprendizado escolhe: esperar por palavras ou parar antes
+          que o prejuízo apareça?
+        </p>
+        <div class="hero-meta" aria-label="Configuração">
+          <span>1.200 episódios</span>
+          <span>300 partidas por avaliação</span>
+          <span>ε = 0 na avaliação</span>
+          <span>20 rodadas</span>
+        </div>
+        <div class="hero-links">
+          <a class="text-link" href="#comportamento">Ver STOP × esperar <span aria-hidden="true">↓</span></a>
+          <a class="text-link quiet" href="../artifacts/comparison.md">Ler a comparação <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <aside class="hero-aside" aria-hidden="true">
+        <div class="vertical-kanji">間</div>
+        <p class="vertical-caption">あいだ</p>
+        <span class="seal">実験</span>
+      </aside>
+    </section>
+
+    <section class="wrap ledger" aria-label="Resumo dos resultados">
+      <article class="ledger-item">
+        <span class="small-label">1 / 0 / 0 · A aprendido</span>
+        <strong>27,28%</strong>
+        <p>de vitórias únicas; o aleatório fica em 10,00%.</p>
+      </article>
+      <article class="ledger-item">
+        <span class="small-label">1 / 0 / 0 · por rodada</span>
+        <strong>+0,273</strong>
+        <p>ponto por rodada, contra +0,100 do aleatório.</p>
+      </article>
+      <article class="ledger-item">
+        <span class="small-label">1 / 0 / 0 · comportamento</span>
+        <strong>39,48%</strong>
+        <p>das rodadas terminam com STOP de A; mediana em 3,0 s.</p>
+      </article>
+      <article class="ledger-item">
+        <span class="small-label">1 / 0 / −1 · A aprendido</span>
+        <strong>100%</strong>
+        <p>de empates em zero; nenhuma vitória, nenhuma derrota.</p>
+      </article>
+    </section>
+
+    <section class="wrap section" id="regras">
+      <div class="section-intro">
+        <div class="section-label"><span class="kanji">一</span> A regra</div>
+        <div class="section-copy">
+          <h2>Vencer exige ser único.</h2>
+          <p>
+            A maior pontuação de palavras só vira vitória quando não há empate no
+            topo. O empate na liderança vale zero para todos os líderes. A derrota
+            vale zero na primeira variante e −1 na segunda.
+          </p>
+        </div>
+      </div>
+
+      <div class="rule-list">
+        <article class="rule-row">
+          <span class="rule-glyph">+1</span>
+          <div class="rule-body">
+            <h3>Líder único</h3>
+            <p>Maior pontuação de palavras sozinho no topo.</p>
+          </div>
+          <span class="rule-note">vitória nas duas regras</span>
+        </article>
+        <article class="rule-row">
+          <span class="rule-glyph">0</span>
+          <div class="rule-body">
+            <h3>Empate na liderança</h3>
+            <p>Dois ou mais agentes com a mesma maior pontuação. Todos ficam em zero.</p>
+          </div>
+          <span class="rule-note">ninguém vence a rodada</span>
+        </article>
+        <article class="rule-row">
+          <span class="rule-glyph">−1</span>
+          <div class="rule-body">
+            <h3>Abaixo da liderança</h3>
+            <p>Quem não está entre os líderes perde um ponto na variante 1/0/−1.</p>
+          </div>
+          <span class="rule-note">na variante 1/0/0: zero</span>
+        </article>
+        <article class="rule-row">
+          <span class="rule-glyph">∅</span>
+          <div class="rule-body">
+            <h3>Todos em zero</h3>
+            <p>Empate geral: todos são líderes, ninguém vence e todos recebem zero.</p>
+          </div>
+          <span class="rule-note">o antigo atalho deixou de existir</span>
+        </article>
+      </div>
+      <p class="note">
+        A pontuação de palavras continua 10 para palavra exclusiva e 5 para cada
+        agente que registrou uma palavra compartilhada. O que mudou foi a
+        conversão dessa pontuação em pontos de vitória.
+      </p>
+    </section>
+
+
+    <section class="wrap section" id="palavras">
+      <div class="section-intro">
+        <div class="section-label"><span class="kanji">二</span> 言葉 · palavras</div>
+        <div class="section-copy">
+          <h2>Dez palavras.<br>Cinco escolhas.</h2>
+          <p>
+            O dataset oferece dez palavras por letra. Cada agente escolhe até cinco,
+            sem repetir a própria escolha. A palavra não é aprendida: a política
+            aprende apenas quando parar. O que varia é a ordem sorteada e o tempo
+            de lembrança.
+          </p>
+        </div>
+      </div>
+
+      <div class="math-grid">
+        <article class="math-item">
+          <span class="small-label">seleção sem reposição</span>
+          <p class="formula">P(w | k usadas) = 1 / (10 − k)</p>
+          <p>
+            Para <span class="math-var">k</span> = 0, …, 4. A ordem é uniforme entre
+            as palavras restantes; o agente não vê a escolha dos outros. A
+            probabilidade de uma sequência específica de cinco palavras é
+            <span class="math-var">1 / (10·9·8·7·6)</span>.
+          </p>
+        </article>
+        <article class="math-item">
+          <span class="small-label">latência de cada palavra</span>
+          <p class="formula">T ∼ U(1, 3) s<br>E[T] = 2 s · Var[T] = 1/3 s²</p>
+          <p>
+            Com <span class="math-var">t_base</span> = 2,0 s. O tempo para concluir
+            <span class="math-var">m</span> palavras é a soma de
+            <span class="math-var">m</span> latências independentes. A palavra só
+            entra no placar se terminar antes do STOP.
+          </p>
+        </article>
+      </div>
+
+      <div class="word-example-block">
+        <header class="word-example-head">
+          <div>
+            <span class="small-label">exemplo real · semente 23</span>
+            <h3>Como uma rodada vira pontos</h3>
+          </div>
+          <span class="figure-note" id="word-example-meta">letra K · 3,1 s</span>
+        </header>
+        <div id="word-example" class="word-example"></div>
+        <p class="note">
+          A palavra compartilhada por A e D — <span class="word-ref">Koala</span> — vale 5 para cada um.
+          A palavra exclusiva de A — <span class="word-ref">Kuwait</span> — vale 10. A vence com 15.
+        </p>
+      </div>
+
+      <div class="math-grid">
+        <article class="math-item">
+          <span class="small-label">a conta da rodada</span>
+          <p class="formula">score<sub>i</sub> = Σ<sub>w</sub> (10·[f<sub>w</sub>=1] + 5·[f<sub>w</sub>≥2])</p>
+          <p>
+            <span class="math-var">f<sub>w</sub></span> é o número de agentes que
+            registrou a palavra; <span class="math-var">[condição]</span> vale 1 se
+            a condição for verdadeira e 0 caso contrário. A pontuação de palavras é
+            separada dos pontos de vitória; só o líder único recebe +1.
+          </p>
+        </article>
+        <article class="math-item">
+          <span class="small-label">o que é sorteado</span>
+          <ul class="plain-list">
+            <li>os cinco dedos de cada agente, e a letra resultante;</li>
+            <li>a identidade e a latência de cada palavra;</li>
+            <li>o instante de STOP dos adversários B–E;</li>
+            <li>a semente de avaliação e o desempate de Q.</li>
+          </ul>
+          <p class="math-note">
+            A não vê palavras pendentes, latências futuras nem agendas de STOP.
+            Em avaliação, a seleção de palavras continua uniforme para todos.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="acaso">
+      <div class="section-intro">
+        <div class="section-label"><span class="kanji">三</span> 偶然 · acaso</div>
+        <div class="section-copy">
+          <h2>O acaso também<br>tem forma.</h2>
+          <p>
+            A soma de cinco dedos não é uniforme. Ela tem uma distribuição exata,
+            calculável por convolução. A latência tem outra. E uma avaliação com
+            uma única semente é uma amostra, não uma certeza.
+          </p>
+        </div>
+      </div>
+
+      <div class="math-feature">
+        <figure class="chart-figure">
+          <header class="figure-head">
+            <span class="tag">SORTEIO</span>
+            <span class="figure-note">5 dedos · redraw no zero</span>
+          </header>
+          <h3>Distribuição exata da letra</h3>
+          <div id="letter-distribution" class="chart" role="img" aria-label="Probabilidade exata de cada letra no sorteio dos dedos"></div>
+          <figcaption>
+            Cada ponto é <span class="math-var">P(letra)</span> condicionada a uma
+            soma positiva. L e M são as letras mais prováveis. Com cinco agentes, a
+            soma máxima é 25: Z nunca ocorre nesta configuração.
+          </figcaption>
+        </figure>
+        <aside class="math-aside">
+          <span class="small-label">polinômio gerador</span>
+          <p class="formula">P(S=s) = C<sub>s</sub> / (6<sup>5</sup> − 1)<br><span class="formula-small">C<sub>s</sub> = [x<sup>s</sup>](1+x+…+x<sup>5</sup>)<sup>5</sup></span></p>
+          <p>
+            <span class="math-var">C<sub>s</sub></span> é o coeficiente de
+            <span class="math-var">x<sup>s</sup></span> no polinômio. O sorteio zero
+            é descartado e refeito; a probabilidade de redraw é
+            <span class="math-var">1 / 6<sup>5</sup> = 0,0129%</span>.
+          </p>
+          <dl class="math-facts">
+            <div><dt>soma média</dt><dd>12,50</dd></div>
+            <div><dt>letra máxima</dt><dd>Y · 25</dd></div>
+            <div><dt>Z</dt><dd>impossível</dd></div>
+            <div><dt>redraw</dt><dd>0,0129%</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="math-grid two-one">
+        <article class="math-item">
+          <span class="small-label">duas listas de cinco palavras</span>
+          <p class="formula">X ∼ Hipergeométrica(N=10, K=5, n=5)<br>E[X] = 2,5</p>
+          <p>
+            Se dois agentes completassem cinco palavras, o número de palavras em
+            comum teria a distribuição abaixo. No jogo real, o STOP pode
+            interromper antes e reduzir as duas listas.
+          </p>
+          <div class="table-scroll">
+            <table class="mini-table">
+              <thead><tr><th>k em comum</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+              <tbody><tr><td>P(X=k)</td><td>0,40%</td><td>9,92%</td><td>39,68%</td><td>39,68%</td><td>9,92%</td><td>0,40%</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="math-item">
+          <span class="small-label">incerteza entre sementes</span>
+          <p class="formula">x̄ ± t<sub>0,975; 9</sub> · s / √10</p>
+          <p>
+            O estudo abaixo repete a avaliação em 10 sementes independentes, com
+            100 partidas em cada uma. A barra de incerteza usa a variabilidade
+            entre as sementes, não a variabilidade dentro de uma única partida.
+          </p>
+          <p class="math-note">
+            A aleatoriedade dos dedos, palavras, latências e STOPs é a mesma em
+            todas as sementes; o que muda é a realização.
+          </p>
+        </article>
+      </div>
+
+      <div class="seed-block">
+        <header class="word-example-head">
+          <div>
+            <span class="small-label">10 sementes × 100 partidas × 3 políticas</span>
+            <h3>A conclusão se repete?</h3>
+          </div>
+          <span class="figure-note" id="seed-study-meta">intervalo de confiança de 95%</span>
+        </header>
+        <div id="seed-study" class="chart" role="img" aria-label="Taxa de vitória única por semente para cada política"></div>
+        <div id="seed-summary" class="seed-summary"></div>
+        <p class="note">
+          Pontos mostram cada semente; a linha curta vertical marca a média. A
+          política 1/0/−1 fica em zero em todas as sementes desta amostra. O
+          aleatório é avaliado na regra 1/0/0; o comportamento de vitória/empate é
+          o mesmo nas duas regras, mas os pontos de derrota mudam.
+        </p>
+      </div>
+    </section>
+
+    <section class="wrap section" id="comportamento">
+      <div class="section-intro">
+        <div class="section-label"><span class="kanji">四</span> 時間 · tempo</div>
+        <div class="section-copy">
+          <h2>A mesma linha do tempo,<br>duas decisões.</h2>
+          <p>
+            Cada gráfico mostra o estado das 6.000 rodadas ao longo do tempo
+            simulado. A faixa clara é o tempo em que A ainda está em
+            <strong>ESPERAR</strong>; a faixa escura é quando A já chamou
+            <strong>STOP</strong>; a hachura é a rodada que terminou sem STOP de A,
+            porque um adversário parou primeiro ou o limite de 15 s foi atingido.
+          </p>
+        </div>
+      </div>
+
+      <div class="legend" aria-label="Legenda dos gráficos">
+        <span class="legend-item"><i class="swatch swatch-wait"></i> ainda em ESPERAR</span>
+        <span class="legend-item"><i class="swatch swatch-stop"></i> STOP de A</span>
+        <span class="legend-item"><i class="swatch swatch-end"></i> encerrada sem STOP de A</span>
+        <span class="legend-item"><i class="legend-dash"></i> 1,0 s: primeira palavra possível</span>
+      </div>
+
+      <div class="chart-pair">
+        <figure class="chart-figure">
+          <header class="figure-head">
+            <span class="tag">1 / 0 / 0</span>
+            <span class="figure-note">A aprendido · 6.000 rodadas</span>
+          </header>
+          <h3>Perder não custa nada</h3>
+          <div id="behavior-win_only" class="chart" role="img" aria-label="Composição das rodadas ao longo do tempo na regra 1/0/0"></div>
+          <div class="figure-stats">
+            <div><strong>39,48%</strong><span>STOP de A</span></div>
+            <div><strong>3,0 s</strong><span>STOP mediano</span></div>
+            <div><strong>211.776</strong><span>ESPERAR</span></div>
+            <div><strong>2.369</strong><span>STOP</span></div>
+          </div>
+          <figcaption>
+            A espera domina até 1,0 s. Depois, A começa a parar aos poucos para
+            congelar uma possível vantagem. A política aprendeu a arriscar mais
+            porque a derrota também vale zero.
+          </figcaption>
+        </figure>
+
+        <figure class="chart-figure">
+          <header class="figure-head">
+            <span class="tag">1 / 0 / −1</span>
+            <span class="figure-note">A aprendido · 6.000 rodadas</span>
+          </header>
+          <h3>Parar antes do prejuízo</h3>
+          <div id="behavior-win_loss" class="chart" role="img" aria-label="Composição das rodadas ao longo do tempo na regra 1/0/−1"></div>
+          <div class="figure-stats">
+            <div><strong>100%</strong><span>STOP de A</span></div>
+            <div><strong>1,0 s</strong><span>STOP mediano</span></div>
+            <div><strong>54.000</strong><span>ESPERAR</span></div>
+            <div><strong>6.000</strong><span>STOP</span></div>
+          </div>
+          <figcaption>
+            A espera até 1,0 s — antes de qualquer palavra — e chama STOP em todas
+            as rodadas. Todos terminam em zero: empate, nenhum ponto, nenhuma
+            derrota. É uma solução conservadora, não uma política vencedora.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="insight">
+        <span class="insight-number">1,0 <small>s</small></span>
+        <p>
+          é o ponto de virada: a menor latência possível de uma palavra. Na regra
+          1/0/−1, A para exatamente aí e escapa de qualquer oportunidade que
+          poderia custar −1.
+        </p>
+        <span class="insight-note">STOP mediano · 3,0 s → 1,0 s</span>
+      </div>
+    </section>
+
+    <section class="wrap section" id="treino">
+      <div class="section-intro">
+        <div class="section-label"><span class="kanji">五</span> 習得 · aprender</div>
+        <div class="section-copy">
+          <h2>O comportamento não nasce pronto.</h2>
+          <p>
+            Nos primeiros episódios, ε = 1,0 e a exploração ainda para cedo com
+            frequência. Conforme ε cai até 0,05 e os valores Q se consolidam, a
+            política 1/0/0 passa a esperar mais; a 1/0/−1 permanece no STOP seguro.
+          </p>
+        </div>
+      </div>
+
+      <div class="legend" aria-label="Legenda das regras">
+        <span class="legend-item"><i class="line-solid"></i> 1/0/0</span>
+        <span class="legend-item"><i class="line-dashed"></i> 1/0/−1</span>
+        <span class="legend-item"><i class="line-raw"></i> linha fina: episódio</span>
+      </div>
+
+      <div class="chart-pair">
+        <figure class="chart-figure">
+          <header class="figure-head">
+            <span class="tag">STOP</span>
+            <span class="figure-note">média móvel · 45 ep.</span>
+          </header>
+          <h3>Frequência de STOP de A</h3>
+          <div id="training-stop" class="chart" role="img" aria-label="Frequência de STOP de A ao longo dos episódios"></div>
+          <figcaption>
+            Na regra 1/0/0, A começa parando em quase todas as rodadas e aprende a
+            reduzir o STOP para cerca de 78,5% nos últimos 100 episódios. Na
+            regra 1/0/−1, o STOP fica perto de 100%.
+          </figcaption>
+        </figure>
+
+        <figure class="chart-figure">
+          <header class="figure-head">
+            <span class="tag">TEMPO</span>
+            <span class="figure-note">média móvel · 45 ep.</span>
+          </header>
+          <h3>Duração média da rodada</h3>
+          <div id="training-duration" class="chart" role="img" aria-label="Duração média das rodadas ao longo do treinamento"></div>
+          <figcaption>
+            A política 1/0/0 aprende a esperar: a duração sobe de 0,15 s para
+            2,16 s em média nos últimos 100 episódios. A 1/0/−1 estabiliza em
+            cerca de 1,0 s.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="facts">
+        <div><span class="small-label">episódios</span><strong>1.200</strong><small>por variante</small></div>
+        <div><span class="small-label">ε</span><strong>1,00 → 0,05</strong><small>decaimento 0,995</small></div>
+        <div><span class="small-label">estados Q</span><strong>67 / 32</strong><small>de 540 possíveis</small></div>
+        <div><span class="small-label">semente</span><strong>20240517</strong><small>igual nas duas</small></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="resultados">
+      <div class="section-intro">
+        <div class="section-label"><span class="kanji">六</span> 結果 · resultado</div>
+        <div class="section-copy">
+          <h2>O incentivo muda a estratégia<br>— e o placar.</h2>
+          <p>
+            300 partidas por avaliação, ε = 0, semente de avaliação distinta do
+            treino. As taxas de vitória, empate e derrota são exclusivas e somam
+            100%.
+          </p>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-block">
+          <header class="block-head">
+            <span class="small-label">分布 · distribuição</span>
+            <h3>Como cada política termina as rodadas</h3>
+            <span class="block-note">6.000 rodadas por política</span>
+          </header>
+          <div id="outcome-bars" class="outcome-bars" aria-label="Distribuição de vitória, empate e derrota por política"></div>
+          <div class="outcome-legend">
+            <span><i class="swatch swatch-win"></i> vitória única</span>
+            <span><i class="swatch swatch-tie"></i> empate</span>
+            <span><i class="swatch swatch-loss"></i> derrota</span>
+          </div>
+        </div>
+
+        <div class="result-block">
+          <header class="block-head">
+            <span class="small-label">比較 · cruzada</span>
+            <h3>A mesma política, outra régua</h3>
+            <span class="block-note">pontos/rodada</span>
+          </header>
+          <div id="cross-points" class="cross-points" aria-label="Pontuação média sob cada regra"></div>
+          <div class="cross-delta">
+            <span>Δ da política 1/0/0 ao trocar de régua</span>
+            <strong>−0,511 pts/rodada</strong>
+          </div>
+          <p class="note">
+            As decisões de STOP são as mesmas. Só a recompensa muda: as 51,07% de
+            derrotas deixam de ser gratuitas.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-grid">
+        <div class="table-block">
+          <header class="block-head">
+            <span class="small-label">própria regra</span>
+            <h3>Resultados principais</h3>
+          </header>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Regra</th><th>Política</th><th>Vitória</th><th>Empate</th>
+                  <th>Derrota</th><th>Pts/rodada</th><th>Palavras</th><th>Partida</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1/0/0</td><td>aleatório</td><td>10,00%</td><td>28,68%</td><td>61,32%</td><td>+0,100</td><td>11,54</td><td>15,00%</td></tr>
+                <tr class="row-strong"><td>1/0/0</td><td>aprendido</td><td>27,28%</td><td>21,65%</td><td>51,07%</td><td>+0,273</td><td>11,19</td><td>76,67%</td></tr>
+                <tr><td>1/0/−1</td><td>aleatório</td><td>10,00%</td><td>28,68%</td><td>61,32%</td><td>−0,513</td><td>11,54</td><td>16,67%</td></tr>
+                <tr><td>1/0/−1</td><td>aprendido</td><td>0,00%</td><td>100,00%</td><td>0,00%</td><td>0,000</td><td>0,00</td><td>0,00%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">“Partida” = taxa de partidas vencidas por A, sem empate na liderança.</p>
+        </div>
+
+        <div class="table-block">
+          <header class="block-head">
+            <span class="small-label">cruzada</span>
+            <h3>Política × regra de avaliação</h3>
+          </header>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Treinada com</th><th>Avaliada com</th><th>Vitória</th><th>Empate</th><th>Derrota</th><th>Pts/rodada</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1/0/0</td><td>1/0/0</td><td>27,28%</td><td>21,65%</td><td>51,07%</td><td>+0,273</td></tr>
+                <tr class="row-strong"><td>1/0/0</td><td>1/0/−1</td><td>27,28%</td><td>21,65%</td><td>51,07%</td><td>−0,238</td></tr>
+                <tr><td>1/0/−1</td><td>1/0/0</td><td>0,00%</td><td>100,00%</td><td>0,00%</td><td>0,000</td></tr>
+                <tr><td>1/0/−1</td><td>1/0/−1</td><td>0,00%</td><td>100,00%</td><td>0,00%</td><td>0,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">As taxas de resultado não mudam; apenas a conversão em pontos muda.</p>
+        </div>
+      </div>
+
+      <div class="findings">
+        <article>
+          <span class="small-label">1/0/0</span>
+          <h3>O risco compensa.</h3>
+          <p>A versão agressiva para mais cedo e transforma palavras em vitórias únicas. Perder é gratuito, então há incentivo para tentar.</p>
+          <span class="finding-value">+0,273 <small>pts/rodada</small></span>
+        </article>
+        <article>
+          <span class="small-label">1/0/−1</span>
+          <h3>O risco assusta.</h3>
+          <p>O agente aprende a evitar a derrota antes de tentar a vitória. O resultado é um empate seguro em zero: não perde, mas também não ganha.</p>
+          <span class="finding-value">0,000 <small>pts/rodada</small></span>
+        </article>
+        <article>
+          <span class="small-label">aprendizado</span>
+          <h3>É um ótimo local,<br>não uma promessa.</h3>
+          <p>O estado não vê a pontuação das palavras nem o compartilhamento entre agentes. Uma política mista melhor pode existir; o experimento mostra o que o orçamento e a representação encontraram.</p>
+          <span class="finding-value">540 <small>estados possíveis</small></span>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="interface">
+      <div class="section-intro">
+        <div class="section-label"><span class="kanji">七</span> 記録 · registro</div>
+        <div class="section-copy">
+          <h2>A política também pode<br>ser vista em campo.</h2>
+          <p>
+            A interface Pygame reproduz a linha do tempo de uma rodada já simulada.
+            Ela mostra a letra, os dedos, as palavras, os pontos, a regra ativa e
+            os valores Q da decisão de A.
+          </p>
+        </div>
+      </div>
+
+      <div class="interface-grid">
+        <figure class="interface-shot">
+          <img src="../artifacts/ui_preview_win_only.png" alt="Tela da interface Pygame mostrando A vencendo sozinho na regra 1/0/0" loading="lazy">
+          <figcaption>
+            <span class="small-label">1/0/0</span>
+            A para em 3,1 s com 15 pontos e vence sozinho. A linha de A é a única destacada.
+          </figcaption>
+        </figure>
+        <figure class="interface-shot">
+          <img src="../artifacts/ui_preview_win_loss.png" alt="Tela da interface Pygame mostrando todos empatados em zero na regra 1/0/−1" loading="lazy">
+          <figcaption>
+            <span class="small-label">1/0/−1</span>
+            A para em 1,0 s com zero palavras. Todos empatam; ninguém vence a rodada.
+          </figcaption>
+        </figure>
+      </div>
+      <p class="note">
+        As imagens foram geradas com SDL <code>dummy</code> (desenho headless). Não
+        havia display físico disponível nesta sessão. As capturas são exibidas em
+        escala de cinza para preservar a leitura do ensaio.
+      </p>
+    </section>
+
+    <section class="wrap section" id="metodo">
+      <div class="section-intro">
+        <div class="section-label"><span class="kanji">八</span> 方法 · método</div>
+        <div class="section-copy">
+          <h2>O que está medido —<br>e o que não está.</h2>
+        </div>
+      </div>
+
+      <div class="method-grid">
+        <article class="method-item">
+          <span class="method-index">01</span>
+          <h3>Treino</h3>
+          <p>1.200 episódios por variante. Q-learning tabular, α = 0,1, γ = 1, ε de 1,00 a 0,05. As duas variantes usam a mesma semente e o mesmo dataset.</p>
+          <span class="method-note">seed 20240517</span>
+        </article>
+        <article class="method-item">
+          <span class="method-index">02</span>
+          <h3>Avaliação</h3>
+          <p>300 partidas de 20 rodadas por política, ε = 0, semente distinta do treino. A linha de base aleatória usa o mesmo agendamento de STOP de B–E.</p>
+          <span class="method-note">seed 987654321</span>
+        </article>
+        <article class="method-item">
+          <span class="method-index">03</span>
+          <h3>Estado público</h3>
+          <p>A vê apenas a faixa de tempo, suas palavras concluídas e o maior número de palavras entre os adversários. Não vê palavras, notas, latências ou STOPs futuros.</p>
+          <span class="method-note">540 estados · 1.080 Q</span>
+        </article>
+        <article class="method-item">
+          <span class="method-index">04</span>
+          <h3>Desempate</h3>
+          <p>No treino, empates de Q escolhem ESPERAR para permitir exploração de estados com palavras. Na avaliação, escolhem aleatoriamente entre as melhores ações.</p>
+          <span class="method-note">train: wait · eval: random</span>
+        </article>
+      </div>
+
+      <div class="limits">
+        <span class="limits-mark" aria-hidden="true">註</span>
+        <div>
+          <h3>Limites de leitura</h3>
+          <p>
+            O comportamento de 1/0/−1 é conservador e não vence nenhuma rodada na
+            avaliação. Ele encontrou um ótimo local de risco zero, não uma política
+            ótima comprovada. O estado não inclui a pontuação de palavras nem a
+            identidade ou o compartilhamento das palavras; uma representação mais
+            rica ou outro orçamento de treino pode mudar os resultados.
+          </p>
+        </div>
+        <a class="text-link quiet" href="../README.md">Ler o README <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-main">
+      <a class="brand brand-small" href="#top">
+        <span class="brand-kanji">停止</span>
+        <span class="brand-meta">STOP LAB<small>実験記録</small></span>
+      </a>
+      <p>Um ensaio sobre parar, esperar e aprender.</p>
+      <div class="footer-links">
+        <a href="../artifacts/comparison.md">comparison.md</a>
+        <a href="../artifacts/win_only/q_table.json">Q table 1/0/0</a>
+        <a href="../artifacts/win_loss/q_table.json">Q table 1/0/−1</a>
+        <a href="../README.md">README</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>STOP LAB · v1.1.0</span>
+      <span id="generated-at">dados gerados a partir dos artefatos concluídos</span>
+      <span class="footer-mark" aria-hidden="true">終</span>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">Este ensaio usa JavaScript apenas para desenhar os gráficos; as tabelas e os números principais estão no HTML.</div>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

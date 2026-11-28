@@ -1,0 +1,30 @@
+{
+  "simulation": {
+    "base_time": 2.0,
+    "max_words": 5,
+    "rounds": 20,
+    "decision_interval": 0.1,
+    "latency_min_factor": 0.5,
+    "latency_max_factor": 1.5,
+    "time_bucket_seconds": 1.0,
+    "scoring_mode": "win_only"
+  },
+  "learning": {
+    "episodes": 1200,
+    "alpha": 0.1,
+    "gamma": 1.0,
+    "epsilon_start": 1.0,
+    "epsilon_min": 0.05,
+    "epsilon_decay": 0.995,
+    "seed": 20240517,
+    "eval_matches": 300,
+    "eval_seed": 987654321
+  },
+  "ui": {
+    "width": 1280,
+    "height": 800,
+    "fps": 60,
+    "playback_speed": 4.0,
+    "seed": 123456
+  }
+}

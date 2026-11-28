@@ -1,0 +1,23 @@
+{
+  "episodes": 1200,
+  "elapsed_seconds": 6.568,
+  "visited_states": 67,
+  "num_states": 540,
+  "num_q_values": 1080,
+  "coverage_of_state_space": 0.12407407407407407,
+  "first_window": 100,
+  "last_window": 100,
+  "a_round_win_rate_first": 0.0,
+  "a_round_win_rate_last": 0.168,
+  "a_round_tie_rate_last": 0.4465,
+  "a_round_loss_rate_last": 0.38549999999999995,
+  "a_mean_round_points_last": 0.168,
+  "a_mean_word_score_last": 6.0875,
+  "a_stop_frequency_last": 0.785,
+  "mean_duration_last": 2.163149167892563,
+  "a_match_win_rate_last": 0.64,
+  "a_match_tie_rate_last": 0.16,
+  "a_match_points_last": 3.36,
+  "best_episode": 668,
+  "best_episode_win_rate": 0.45
+}

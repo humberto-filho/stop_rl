@@ -1,0 +1,508 @@
+{
+  "metadata": {
+    "created_at_utc": "2026-11-21T19:44:51+00:00",
+    "episodes": 1200,
+    "matches_per_evaluation": 300,
+    "training_seed": 20240517,
+    "eval_seed": 987654321,
+    "rounds_per_match": 20,
+    "scoring_modes": [
+      "win_only",
+      "win_loss"
+    ],
+    "scoring_labels": {
+      "win_only": "vitória +1 · empate 0 · derrota 0",
+      "win_loss": "vitória +1 · empate 0 · derrota −1"
+    },
+    "dataset_digest": "cc99a9ba31279e6ad03f63eca47195efa423f7b804b612edaeb8dc29eade8674",
+    "training_tie_break": "wait",
+    "evaluation_tie_break": "random",
+    "note": "As políticas foram treinadas separadamente, com a mesma semente e os mesmos hiperparâmetros. A avaliação usa ε=0. A avaliação cruzada muda apenas a regra de pontos terminal; as decisões de STOP aprendidas são mantidas."
+  },
+  "training": {
+    "win_only": {
+      "summary": {
+        "episodes": 1200,
+        "elapsed_seconds": 6.568,
+        "visited_states": 67,
+        "num_states": 540,
+        "num_q_values": 1080,
+        "coverage_of_state_space": 0.12407407407407407,
+        "first_window": 100,
+        "last_window": 100,
+        "a_round_win_rate_first": 0.0,
+        "a_round_win_rate_last": 0.168,
+        "a_round_tie_rate_last": 0.4465,
+        "a_round_loss_rate_last": 0.38549999999999995,
+        "a_mean_round_points_last": 0.168,
+        "a_mean_word_score_last": 6.0875,
+        "a_stop_frequency_last": 0.785,
+        "mean_duration_last": 2.163149167892563,
+        "a_match_win_rate_last": 0.64,
+        "a_match_tie_rate_last": 0.16,
+        "a_match_points_last": 3.36,
+        "best_episode": 668,
+        "best_episode_win_rate": 0.45
+      },
+      "q_metadata": {
+        "created_at_utc": "2026-11-21T19:44:37+00:00",
+        "episodes": 1200,
+        "alpha": 0.1,
+        "gamma": 1.0,
+        "epsilon_start": 1.0,
+        "epsilon_min": 0.05,
+        "epsilon_decay": 0.995,
+        "epsilon_final": 0.05,
+        "training_seed": 20240517,
+        "dataset_digest": "cc99a9ba31279e6ad03f63eca47195efa423f7b804b612edaeb8dc29eade8674",
+        "num_time_buckets": 15,
+        "num_states": 540,
+        "num_q_values": 1080,
+        "state_features": [
+          "elapsed_bucket",
+          "a_words",
+          "max_opp_words"
+        ],
+        "scoring_mode": "win_only",
+        "loss_points": 0,
+        "history_summary": {
+          "episodes": 1200,
+          "elapsed_seconds": 6.568,
+          "visited_states": 67,
+          "num_states": 540,
+          "num_q_values": 1080,
+          "coverage_of_state_space": 0.12407407407407407,
+          "first_window": 100,
+          "last_window": 100,
+          "a_round_win_rate_first": 0.0,
+          "a_round_win_rate_last": 0.168,
+          "a_round_tie_rate_last": 0.4465,
+          "a_round_loss_rate_last": 0.38549999999999995,
+          "a_mean_round_points_last": 0.168,
+          "a_mean_word_score_last": 6.0875,
+          "a_stop_frequency_last": 0.785,
+          "mean_duration_last": 2.163149167892563,
+          "a_match_win_rate_last": 0.64,
+          "a_match_tie_rate_last": 0.16,
+          "a_match_points_last": 3.36,
+          "best_episode": 668,
+          "best_episode_win_rate": 0.45
+        },
+        "training_tie_break": "wait",
+        "training_config": {
+          "episodes": 1200,
+          "alpha": 0.1,
+          "gamma": 1.0,
+          "epsilon_start": 1.0,
+          "epsilon_min": 0.05,
+          "epsilon_decay": 0.995,
+          "seed": 20240517,
+          "tie_break": "wait"
+        },
+        "finished_at_utc": "2026-11-21T19:44:37+00:00"
+      }
+    },
+    "win_loss": {
+      "summary": {
+        "episodes": 1200,
+        "elapsed_seconds": 3.959,
+        "visited_states": 32,
+        "num_states": 540,
+        "num_q_values": 1080,
+        "coverage_of_state_space": 0.05925925925925926,
+        "first_window": 100,
+        "last_window": 100,
+        "a_round_win_rate_first": 0.0,
+        "a_round_win_rate_last": 0.011000000000000001,
+        "a_round_tie_rate_last": 0.973,
+        "a_round_loss_rate_last": 0.016,
+        "a_mean_round_points_last": -0.005,
+        "a_mean_word_score_last": 0.295,
+        "a_stop_frequency_last": 0.993,
+        "mean_duration_last": 0.9473312004856902,
+        "a_match_win_rate_last": 0.06,
+        "a_match_tie_rate_last": 0.9,
+        "a_match_points_last": -0.1,
+        "best_episode": 1102,
+        "best_episode_win_rate": 0.3
+      },
+      "q_metadata": {
+        "created_at_utc": "2026-11-21T19:44:44+00:00",
+        "episodes": 1200,
+        "alpha": 0.1,
+        "gamma": 1.0,
+        "epsilon_start": 1.0,
+        "epsilon_min": 0.05,
+        "epsilon_decay": 0.995,
+        "epsilon_final": 0.05,
+        "training_seed": 20240517,
+        "dataset_digest": "cc99a9ba31279e6ad03f63eca47195efa423f7b804b612edaeb8dc29eade8674",
+        "num_time_buckets": 15,
+        "num_states": 540,
+        "num_q_values": 1080,
+        "state_features": [
+          "elapsed_bucket",
+          "a_words",
+          "max_opp_words"
+        ],
+        "scoring_mode": "win_loss",
+        "loss_points": -1,
+        "history_summary": {
+          "episodes": 1200,
+          "elapsed_seconds": 3.959,
+          "visited_states": 32,
+          "num_states": 540,
+          "num_q_values": 1080,
+          "coverage_of_state_space": 0.05925925925925926,
+          "first_window": 100,
+          "last_window": 100,
+          "a_round_win_rate_first": 0.0,
+          "a_round_win_rate_last": 0.011000000000000001,
+          "a_round_tie_rate_last": 0.973,
+          "a_round_loss_rate_last": 0.016,
+          "a_mean_round_points_last": -0.005,
+          "a_mean_word_score_last": 0.295,
+          "a_stop_frequency_last": 0.993,
+          "mean_duration_last": 0.9473312004856902,
+          "a_match_win_rate_last": 0.06,
+          "a_match_tie_rate_last": 0.9,
+          "a_match_points_last": -0.1,
+          "best_episode": 1102,
+          "best_episode_win_rate": 0.3
+        },
+        "training_tie_break": "wait",
+        "training_config": {
+          "episodes": 1200,
+          "alpha": 0.1,
+          "gamma": 1.0,
+          "epsilon_start": 1.0,
+          "epsilon_min": 0.05,
+          "epsilon_decay": 0.995,
+          "seed": 20240517,
+          "tie_break": "wait"
+        },
+        "finished_at_utc": "2026-11-21T19:44:44+00:00"
+      }
+    }
+  },
+  "own_evaluation": {
+    "win_only": {
+      "random": {
+        "label": "A aleatório (igual a B-E)",
+        "scoring_mode": "win_only",
+        "matches": 300,
+        "rounds": 6000,
+        "a_unique_win_rate": 0.1,
+        "a_tie_rate": 0.28683333333333333,
+        "a_loss_rate": 0.6131666666666666,
+        "a_mean_round_points": 0.1,
+        "a_mean_word_score": 11.54,
+        "a_stop_frequency": 0.19366666666666665,
+        "mean_round_duration": 4.154717600134652,
+        "a_match_win_rate": 0.15,
+        "a_match_tie_rate": 0.13333333333333333,
+        "a_mean_match_points": 2.0,
+        "mean_scores": {
+          "A": 11.54,
+          "B": 11.4675,
+          "C": 11.499166666666667,
+          "D": 11.5775,
+          "E": 11.634166666666667
+        },
+        "stop_rate_by_agent": {
+          "A": 0.19366666666666665,
+          "B": 0.207,
+          "C": 0.20516666666666666,
+          "D": 0.19616666666666666,
+          "E": 0.198
+        },
+        "mean_words_by_agent": {
+          "A": 1.6236666666666666,
+          "B": 1.6135,
+          "C": 1.6138333333333332,
+          "D": 1.6201666666666668,
+          "E": 1.6351666666666667
+        },
+        "all_zero_round_rate": 0.0023333333333333335,
+        "a_stop_at_first_decision_rate": 0.0
+      },
+      "learned": {
+        "label": "A aprendido (greedy, ε=0)",
+        "scoring_mode": "win_only",
+        "matches": 300,
+        "rounds": 6000,
+        "a_unique_win_rate": 0.2728333333333333,
+        "a_tie_rate": 0.2165,
+        "a_loss_rate": 0.5106666666666667,
+        "a_mean_round_points": 0.2728333333333333,
+        "a_mean_word_score": 11.190833333333334,
+        "a_stop_frequency": 0.3948333333333333,
+        "mean_round_duration": 3.599412105876642,
+        "a_match_win_rate": 0.7666666666666667,
+        "a_match_tie_rate": 0.13333333333333333,
+        "a_mean_match_points": 5.456666666666667,
+        "mean_scores": {
+          "A": 11.190833333333334,
+          "B": 9.486666666666666,
+          "C": 9.56,
+          "D": 9.536666666666667,
+          "E": 9.68
+        },
+        "stop_rate_by_agent": {
+          "A": 0.3948333333333333,
+          "B": 0.15333333333333332,
+          "C": 0.1525,
+          "D": 0.148,
+          "E": 0.15133333333333332
+        },
+        "mean_words_by_agent": {
+          "A": 1.4726666666666666,
+          "B": 1.3071666666666666,
+          "C": 1.3185,
+          "D": 1.317,
+          "E": 1.3243333333333334
+        },
+        "all_zero_round_rate": 0.0025,
+        "a_stop_at_first_decision_rate": 0.0
+      }
+    },
+    "win_loss": {
+      "random": {
+        "label": "A aleatório (igual a B-E)",
+        "scoring_mode": "win_loss",
+        "matches": 300,
+        "rounds": 6000,
+        "a_unique_win_rate": 0.1,
+        "a_tie_rate": 0.28683333333333333,
+        "a_loss_rate": 0.6131666666666666,
+        "a_mean_round_points": -0.5131666666666667,
+        "a_mean_word_score": 11.54,
+        "a_stop_frequency": 0.19366666666666665,
+        "mean_round_duration": 4.154717600134652,
+        "a_match_win_rate": 0.16666666666666666,
+        "a_match_tie_rate": 0.08,
+        "a_mean_match_points": -10.263333333333334,
+        "mean_scores": {
+          "A": 11.54,
+          "B": 11.4675,
+          "C": 11.499166666666667,
+          "D": 11.5775,
+          "E": 11.634166666666667
+        },
+        "stop_rate_by_agent": {
+          "A": 0.19366666666666665,
+          "B": 0.207,
+          "C": 0.20516666666666666,
+          "D": 0.19616666666666666,
+          "E": 0.198
+        },
+        "mean_words_by_agent": {
+          "A": 1.6236666666666666,
+          "B": 1.6135,
+          "C": 1.6138333333333332,
+          "D": 1.6201666666666668,
+          "E": 1.6351666666666667
+        },
+        "all_zero_round_rate": 0.0023333333333333335,
+        "a_stop_at_first_decision_rate": 0.0
+      },
+      "learned": {
+        "label": "A aprendido (greedy, ε=0)",
+        "scoring_mode": "win_loss",
+        "matches": 300,
+        "rounds": 6000,
+        "a_unique_win_rate": 0.0,
+        "a_tie_rate": 1.0,
+        "a_loss_rate": 0.0,
+        "a_mean_round_points": 0.0,
+        "a_mean_word_score": 0.0,
+        "a_stop_frequency": 1.0,
+        "mean_round_duration": 1.0,
+        "a_match_win_rate": 0.0,
+        "a_match_tie_rate": 1.0,
+        "a_mean_match_points": 0.0,
+        "mean_scores": {
+          "A": 0.0,
+          "B": 0.0,
+          "C": 0.0,
+          "D": 0.0,
+          "E": 0.0
+        },
+        "stop_rate_by_agent": {
+          "A": 1.0,
+          "B": 0.0,
+          "C": 0.0,
+          "D": 0.0,
+          "E": 0.0
+        },
+        "mean_words_by_agent": {
+          "A": 0.0,
+          "B": 0.0,
+          "C": 0.0,
+          "D": 0.0,
+          "E": 0.0
+        },
+        "all_zero_round_rate": 1.0,
+        "a_stop_at_first_decision_rate": 0.0
+      }
+    }
+  },
+  "cross_evaluation": {
+    "win_only__win_only": {
+      "label": "política win_only avaliada sob win_only",
+      "scoring_mode": "win_only",
+      "matches": 300,
+      "rounds": 6000,
+      "a_unique_win_rate": 0.2728333333333333,
+      "a_tie_rate": 0.2165,
+      "a_loss_rate": 0.5106666666666667,
+      "a_mean_round_points": 0.2728333333333333,
+      "a_mean_word_score": 11.190833333333334,
+      "a_stop_frequency": 0.3948333333333333,
+      "mean_round_duration": 3.599412105876642,
+      "a_match_win_rate": 0.7666666666666667,
+      "a_match_tie_rate": 0.13333333333333333,
+      "a_mean_match_points": 5.456666666666667,
+      "mean_scores": {
+        "A": 11.190833333333334,
+        "B": 9.486666666666666,
+        "C": 9.56,
+        "D": 9.536666666666667,
+        "E": 9.68
+      },
+      "stop_rate_by_agent": {
+        "A": 0.3948333333333333,
+        "B": 0.15333333333333332,
+        "C": 0.1525,
+        "D": 0.148,
+        "E": 0.15133333333333332
+      },
+      "mean_words_by_agent": {
+        "A": 1.4726666666666666,
+        "B": 1.3071666666666666,
+        "C": 1.3185,
+        "D": 1.317,
+        "E": 1.3243333333333334
+      },
+      "all_zero_round_rate": 0.0025,
+      "a_stop_at_first_decision_rate": 0.0
+    },
+    "win_only__win_loss": {
+      "label": "política win_only avaliada sob win_loss",
+      "scoring_mode": "win_loss",
+      "matches": 300,
+      "rounds": 6000,
+      "a_unique_win_rate": 0.2728333333333333,
+      "a_tie_rate": 0.2165,
+      "a_loss_rate": 0.5106666666666667,
+      "a_mean_round_points": -0.23783333333333334,
+      "a_mean_word_score": 11.190833333333334,
+      "a_stop_frequency": 0.3948333333333333,
+      "mean_round_duration": 3.599412105876642,
+      "a_match_win_rate": 0.7466666666666667,
+      "a_match_tie_rate": 0.043333333333333335,
+      "a_mean_match_points": -4.756666666666667,
+      "mean_scores": {
+        "A": 11.190833333333334,
+        "B": 9.486666666666666,
+        "C": 9.56,
+        "D": 9.536666666666667,
+        "E": 9.68
+      },
+      "stop_rate_by_agent": {
+        "A": 0.3948333333333333,
+        "B": 0.15333333333333332,
+        "C": 0.1525,
+        "D": 0.148,
+        "E": 0.15133333333333332
+      },
+      "mean_words_by_agent": {
+        "A": 1.4726666666666666,
+        "B": 1.3071666666666666,
+        "C": 1.3185,
+        "D": 1.317,
+        "E": 1.3243333333333334
+      },
+      "all_zero_round_rate": 0.0025,
+      "a_stop_at_first_decision_rate": 0.0
+    },
+    "win_loss__win_only": {
+      "label": "política win_loss avaliada sob win_only",
+      "scoring_mode": "win_only",
+      "matches": 300,
+      "rounds": 6000,
+      "a_unique_win_rate": 0.0,
+      "a_tie_rate": 1.0,
+      "a_loss_rate": 0.0,
+      "a_mean_round_points": 0.0,
+      "a_mean_word_score": 0.0,
+      "a_stop_frequency": 1.0,
+      "mean_round_duration": 1.0,
+      "a_match_win_rate": 0.0,
+      "a_match_tie_rate": 1.0,
+      "a_mean_match_points": 0.0,
+      "mean_scores": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 0.0
+      },
+      "stop_rate_by_agent": {
+        "A": 1.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 0.0
+      },
+      "mean_words_by_agent": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 0.0
+      },
+      "all_zero_round_rate": 1.0,
+      "a_stop_at_first_decision_rate": 0.0
+    },
+    "win_loss__win_loss": {
+      "label": "política win_loss avaliada sob win_loss",
+      "scoring_mode": "win_loss",
+      "matches": 300,
+      "rounds": 6000,
+      "a_unique_win_rate": 0.0,
+      "a_tie_rate": 1.0,
+      "a_loss_rate": 0.0,
+      "a_mean_round_points": 0.0,
+      "a_mean_word_score": 0.0,
+      "a_stop_frequency": 1.0,
+      "mean_round_duration": 1.0,
+      "a_match_win_rate": 0.0,
+      "a_match_tie_rate": 1.0,
+      "a_mean_match_points": 0.0,
+      "mean_scores": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 0.0
+      },
+      "stop_rate_by_agent": {
+        "A": 1.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 0.0
+      },
+      "mean_words_by_agent": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 0.0
+      },
+      "all_zero_round_rate": 1.0,
+      "a_stop_at_first_decision_rate": 0.0
+    }
+  }
+}

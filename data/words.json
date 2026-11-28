@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "name": "STOP Portuguese word bank",
+    "language": "pt-BR",
+    "version": 1,
+    "normalization": "Unicode NFKD, combining marks removidos, casefold e strip",
+    "description": "Dez palavras por letra, 260 entradas. A grafia original é preservada para exibição.",
+    "loanword_note": "K, W e Y usam empréstimos e nomes próprios conhecidos, pois são letras de baixa frequência em português. Exemplos: karaokê, kiwi, web, whisky, yakisoba, yoga."
+  },
+  "letters": {
+    "A": ["Abacaxi", "Árvore", "Avião", "Amigo", "Amor", "Água", "Areia", "Azul", "Abelha", "Anel"],
+    "B": ["Bola", "Banana", "Barco", "Bicicleta", "Bolo", "Brasil", "Boneca", "Biblioteca", "Bicho", "Blusa"],
+    "C": ["Casa", "Cachorro", "Cadeira", "Carro", "Cavalo", "Cidade", "Coração", "Coelho", "Cama", "Cebola"],
+    "D": ["Dado", "Dedo", "Dia", "Dinheiro", "Dragão", "Doce", "Dente", "Deserto", "Domingo", "Dança"],
+    "E": ["Escola", "Elefante", "Estrela", "Espelho", "Escada", "Esporte", "Exame", "Energia", "Editor", "Eclipse"],
+    "F": ["Faca", "Fada", "Fogo", "Flor", "Fruta", "Feijão", "Festa", "Filme", "Foguete", "Formiga"],
+    "G": ["Gato", "Galo", "Gelo", "Girafa", "Guitarra", "Gaveta", "Gorila", "Goiaba", "Gema", "Gota"],
+    "H": ["Helicóptero", "Hospital", "Hora", "Hipopótamo", "Hotel", "História", "Horta", "Humano", "Harmonia", "Hélice"],
+    "I": ["Ilha", "Igreja", "Ímã", "Imagem", "Índio", "Inverno", "Isca", "Ideia", "Imóvel", "Instrumento"],
+    "J": ["Jacaré", "Janela", "Jarro", "Jogo", "Joelho", "Juiz", "Jornal", "Jardim", "Jumento", "Jabuticaba"],
+    "K": ["Karaokê", "Karatê", "Kart", "Kiwi", "Ketchup", "Kimono", "Koala", "Kayak", "Kuwait", "Kafka"],
+    "L": ["Lua", "Livro", "Lápis", "Leão", "Laranja", "Lago", "Luz", "Lobo", "Luva", "Limão"],
+    "M": ["Mesa", "Macaco", "Mãe", "Mar", "Mão", "Mala", "Manga", "Médico", "Música", "Moto"],
+    "N": ["Navio", "Nuvem", "Nariz", "Neve", "Ninho", "Nota", "Noite", "Nome", "Neto", "Navalha"],
+    "O": ["Olho", "Ovo", "Ouro", "Ovelha", "Onda", "Orquestra", "Oficina", "Óculos", "Oceano", "Oliva"],
+    "P": ["Pato", "Porta", "Pão", "Peixe", "Pé", "Praia", "Pedra", "Piano", "Planta", "Pipa"],
+    "Q": ["Queijo", "Quarto", "Quadro", "Quilo", "Quintal", "Queda", "Química", "Quinze", "Quitanda", "Quibe"],
+    "R": ["Rato", "Rua", "Roda", "Rosa", "Rei", "Remédio", "Rio", "Relógio", "Raposa", "Roupa"],
+    "S": ["Sol", "Sapo", "Sofá", "Sino", "Semente", "Sapato", "Serpente", "Sal", "Série", "Sombra"],
+    "T": ["Tatu", "Terra", "Tempo", "Tigre", "Trem", "Teto", "Tinta", "Tomate", "Tartaruga", "Telefone"],
+    "U": ["Uva", "Urso", "Unha", "Universo", "Uniforme", "Urgência", "Utensílio", "Umidade", "Uivo", "Ultimato"],
+    "V": ["Vaca", "Vento", "Vela", "Vidro", "Vinho", "Voz", "Vale", "Verde", "Violão", "Vizinho"],
+    "W": ["Web", "Waffle", "Whisky", "Windsurf", "Webcam", "Western", "Workshop", "Watt", "Washington", "Wagner"],
+    "X": ["Xadrez", "Xícara", "Xerife", "Xilofone", "Xarope", "Xampu", "Xenofobia", "Xisto", "Xodó", "Xixi"],
+    "Y": ["Yakisoba", "Yoga", "Yacht", "Yorkshire", "Yin", "Yang", "Yuppie", "Yurt", "Yellowstone", "Yuri"],
+    "Z": ["Zebra", "Zoológico", "Zíper", "Zero", "Zumbi", "Zinco", "Zelo", "Zona", "Zabumba", "Zangão"]
+  }
+}
